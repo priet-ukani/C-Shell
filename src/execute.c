@@ -173,7 +173,7 @@ int execute_function(struct commands command1, int curr_indx)
     STDOUT_FD = dup(STDOUT_FILENO);
     if (check_and_throw_error(STDIN_FD < 0 || STDOUT_FD < 0, 1, NULL))
     {
-        return;
+        return 1;
     }
 
     int args_size=argsize(args);
@@ -200,7 +200,7 @@ int execute_function(struct commands command1, int curr_indx)
             if (i + 1 == argsize(args))
             {
                 fprintf(stderr, "Missing file name after '<'\n");
-                return;
+                return 1;
             }
 
             int fd = open(args[++i], O_RDONLY);

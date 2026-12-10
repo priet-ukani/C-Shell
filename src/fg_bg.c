@@ -57,7 +57,7 @@ void fg(char *command)
         }
         if(val==-1)
         {
-            sprintf(stderr, "Invallid job PID");
+            fprintf(stderr, "Invalid job PID\\n");
             return;
         }
 
