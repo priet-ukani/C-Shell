@@ -1,0 +1,10 @@
+src/priet_shell
+src/a.out
+*.o
+*.d
+*.log
+core
+core.*
+.DS_Store
+.vscode/
+.idea/

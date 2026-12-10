@@ -18,5 +18,6 @@ char *replace_home(char *path);
 
 char* remove_extra_spaces_and_tabs(char * input_str);
 struct commands *split_commands(char *input_str);
+int check_and_throw_error(int return_code, int errno_code, char *message);
 
 #endif

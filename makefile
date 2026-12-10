@@ -1,2 +1,22 @@
-main:
-	gcc -g src/main.c src/iman.c src/display_user_prompt.c src/pipe.c src/extra_functions.c src/execute.c src/warp.c src/ping.c src/fg_bg.c src/peek.c src/pastevents.c src/redirect.c src/activities.c src/neonate.c src/system_commands.c src/proclore.c src/seek.c -o src/priet_shell
+CC ?= gcc
+CFLAGS ?= -std=gnu11 -O2 -g -Wall -Wextra -Wno-unused-parameter
+TARGET := src/priet_shell
+SOURCES := $(filter-out src/mantest.c,$(wildcard src/*.c))
+
+.PHONY: all clean check help
+
+all: $(TARGET)
+
+$(TARGET): $(SOURCES)
+	$(CC) $(CFLAGS) $(SOURCES) -o $@
+
+check: $(TARGET)
+	@echo "C Shell compiled successfully."
+
+clean:
+	rm -f $(TARGET) src/a.out
+
+help:
+	@echo "make        Build the shell"
+	@echo "make check  Compile the shell (CI smoke check)"
+	@echo "make clean  Remove generated binaries"

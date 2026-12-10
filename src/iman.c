@@ -141,5 +141,5 @@ void iman(char *command)
     }
 
     close(sockfd);
-    return 0;
+    return;
 }
